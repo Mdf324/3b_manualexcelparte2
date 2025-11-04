@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Básico de Excel - Parte 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .manual-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            color: white;
+            padding: 35px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .excel-icon {
+            position: absolute;
+            top: 25px;
+            right: 40px;
+            width: 70px;
+            height: 70px;
+            background-color: #217346;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 28px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        h2 {
+            color: #2e7d32;
+            margin-bottom: 25px;
+            font-size: 28px;
+            border-left: 6px solid #2e7d32;
+            padding-left: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 12px;
+            font-size: 26px;
+        }
+        
+        h3 {
+            color: #444;
+            margin: 25px 0 15px;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+        }
+        
+        h3 i {
+            margin-right: 10px;
+            color: #2e7d32;
+        }
+        
+        h4 {
+            color: #555;
+            margin: 20px 0 12px;
+            font-size: 18px;
+            padding-left: 15px;
+        }
+        
+        p {
+            margin-bottom: 18px;
+            font-size: 17px;
+            text-align: justify;
+        }
+        
+        .step {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 18px;
+            margin: 18px 0;
+            border-left: 4px solid #2e7d32;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background-color: #2e7d32;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            margin-right: 15px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex-grow: 1;
+        }
+        
+        .tip {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .warning {
+            background-color: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .exercise {
+            background-color: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .practice {
+            background-color: #fff3e0;
+            border-left: 5px solid #ff9800;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .toolbar {
+            background-color: #f1f1f1;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .tool {
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 10px 15px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            cursor: default;
+            transition: all 0.2s;
+            min-width: 120px;
+            justify-content: center;
+        }
+        
+        .tool:hover {
+            background-color: #e8f5e9;
+            border-color: #2e7d32;
+            transform: translateY(-2px);
+        }
+        
+        .tool i {
+            margin-right: 8px;
+            color: #2e7d32;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            padding: 30px;
+            text-align: center;
+            font-size: 16px;
+            color: #666;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 25px;
+        }
+        
+        li {
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+        
+        .shortcut {
+            display: inline-block;
+            background-color: #f1f1f1;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 4px 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 15px;
+            margin: 0 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .two-columns {
+            display: flex;
+            gap: 30px;
+            margin: 20px 0;
+        }
+        
+        .column {
+            flex: 1;
+        }
+        
+        .excel-grid {
+            display: inline-block;
+            border: 2px solid #2e7d32;
+            margin: 15px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .excel-row {
+            display: flex;
+        }
+        
+        .excel-cell {
+            width: 80px;
+            height: 30px;
+            border: 1px solid #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            background-color: white;
+        }
+        
+        .excel-header {
+            background-color: #e8f5e9;
+            font-weight: bold;
+        }
+        
+        .excel-formula {
+            background-color: #fff9c4;
+            font-style: italic;
+        }
+        
+        .table-example {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .table-example th {
+            background-color: #2e7d32;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .table-example td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .table-example tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .table-example tr:hover {
+            background-color: #e8f5e9;
+        }
+        
+        .function-list {
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .function-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .function-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .function-name {
+            font-weight: bold;
+            color: #2e7d32;
+            font-family: 'Courier New', monospace;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .content {
+                padding: 25px;
+            }
+            
+            .excel-icon {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin: 0 auto 20px;
+            }
+            
+            .two-columns {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="manual-container">
+        <div class="header">
+            <div class="excel-icon">X</div>
+            <h1>Manual Básico de Microsoft Excel</h1>
+            <p>Parte 2: Práctica con Funciones, Formato y Ejercicios</p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2><i class="fas fa-chart-bar"></i> Funciones Esenciales de Excel</h2>
+                <p>Ahora que conoces las bases, es momento de aprender funciones más avanzadas que te ayudarán a analizar y procesar datos de manera eficiente.</p>
+                
+                <h3><i class="fas fa-calculator"></i> Funciones Matemáticas Básicas</h3>
+                
+                <div class="function-list">
+                    <div class="function-item">
+                        <span class="function-name">=SUMA()</span> - Suma un rango de celdas<br>
+                        <strong>Ejemplo:</strong> <code>=SUMA(A1:A10)</code> suma todas las celdas desde A1 hasta A10
+                    </div>
+                    
+                    <div class="function-item">
+                        <span class="function-name">=PROMEDIO()</span> - Calcula el promedio de un rango<br>
+                        <strong>Ejemplo:</strong> <code>=PROMEDIO(B2:B20)</code> calcula el promedio de las celdas B2 a B20
+                    </div>
+                    
+                    <div class="function-item">
+                        <span class="function-name">=MAX()</span> - Encuentra el valor máximo en un rango<br>
+                        <strong>Ejemplo:</strong> <code>=MAX(C1:C15)</code> devuelve el valor más alto en el rango C1:C15
+                    </div>
+                    
+                    <div class="function-item">
+                        <span class="function-name">=MIN()</span> - Encuentra el valor mínimo en un rango<br>
+                        <strong>Ejemplo:</strong> <code>=MIN(D5:D25)</code> devuelve el valor más bajo en el rango D5:D25
+                    </div>
+                    
+                    <div class="function-item">
+                        <span class="function-name">=CONTAR()</span> - Cuenta celdas con números<br>
+                        <strong>Ejemplo:</strong> <code>=CONTAR(E1:E30)</code> cuenta cuántas celdas tienen números en E1:E30
+                    </div>
+                </div>
+                
+                <div class="exercise">
+                    <h4>Práctica: Calcular Notas de Estudiantes</h4>
+                    <p>Crea esta tabla y aplica las funciones aprendidas:</p>
+                    
+                    <div class="excel-grid">
+                        <div class="excel-row">
+                            <div class="excel-cell excel-header">A</div>
+                            <div class="excel-cell excel-header">B</div>
+                            <div class="excel-cell excel-header">C</div>
+                            <div class="excel-cell excel-header">D</div>
+                        </div>
+                        <div class="excel-row">
+                            <div class="excel-cell">1</div>
+                            <div class="excel-cell">Estudiante</div>
+                            <div class="excel-cell">Nota 1</div>
+                            <div class="excel-cell">Nota 2</div>
+                        </div>
+                        <div class="excel-row">
+                            <div class="excel-cell">2</div>
+                            <div class="excel-cell">Ana</div>
+                            <div class="excel-cell">85</div>
+                            <div class="excel-cell">92</div>
+                        </div>
+                        <div class="excel-row">
+                            <div class="excel-cell">3</div>
+                            <div class="excel-cell">Carlos</div>
+                            <div class="excel-cell">78</div>
+                            <div class="excel-cell">88</div>
+                        </div>
+                        <div class="excel-row">
+                            <div class="excel-cell">4</div>
+                            <div class="excel-cell">María</div>
+                            <div class="excel-cell">95</div>
+                            <div class="excel-cell">90</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            En la celda E1 escribe "Promedio". En E2 calcula el promedio de B2 y C2 con <code>=PROMEDIO(B2:C2)</code>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            Copia la fórmula hacia abajo para E3 y E4
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            En B6 calcula la nota máxima con <code>=MAX(B2:C4)</code>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            En B7 calcula la nota mínima con <code>=MIN(B2:C4)</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-table"></i> Formato Avanzado de Celdas</h2>
+                <p>Dar formato a tus hojas de cálculo las hace más legibles y profesionales.</p>
+                
+                <h3><i class="fas fa-paint-brush"></i> Formatos Numéricos</h3>
+                
+                <div class="toolbar">
+                    <div class="tool"><i class="fas fa-dollar-sign"></i> Moneda</div>
+                    <div class="tool"><i class="fas fa-percent"></i> Porcentaje</div>
+                    <div class="tool"><i class="fas fa-calendar"></i> Fecha</div>
+                    <div class="tool"><i class="fas fa-clock"></i> Hora</div>
+                    <div class="tool"><i class="fas fa-calculator"></i> Número</div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        Selecciona las celdas que quieres formatear
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        Ve a la pestaña <strong>Inicio</strong> > grupo <strong>Número</strong>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        Elige el formato deseado de la lista desplegable
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-border-style"></i> Bordes y Colores</h3>
+                
+                <div class="practice">
+                    <h4>Ejercicio: Formatear una Tabla de Ventas</h4>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            Crea esta tabla básica:
+                            <div class="excel-grid">
+                                <div class="excel-row">
+                                    <div class="excel-cell excel-header">A</div>
+                                    <div class="excel-cell excel-header">B</div>
+                                    <div class="excel-cell excel-header">C</div>
+                                </div>
+                                <div class="excel-row">
+                                    <div class="excel-cell">1</div>
+                                    <div class="excel-cell">Producto</div>
+                                    <div class="excel-cell">Precio</div>
+                                </div>
+                                <div class="excel-row">
+                                    <div class="excel-cell">2</div>
+                                    <div class="excel-cell">Lápices</div>
+                                    <div class="excel-cell">1.5</div>
+                                </div>
+                                <div class="excel-row">
+                                    <div class="excel-cell">3</div>
+                                    <div class="excel-cell">Cuadernos</div>
+                                    <div class="excel-cell">3.2</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            Aplica formato de moneda a la columna B: Selecciona B2:B3 > Inicio > Número > Moneda
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            Agrega bordes: Selecciona A1:B3 > Inicio > Bordes > Todos los bordes
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            Colorea el encabezado: Selecciona A1:B1 > Inicio > Color de relleno > Elige un color claro
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-chart-line"></i> Crear Gráficos Básicos</h2>
+                <p>Los gráficos te permiten visualizar datos de manera más comprensible.</p>
+                
+                <h3><i class="fas fa-chart-pie"></i> Tipos de Gráficos Comunes</h3>
+                
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>Gráfico de Barras</h4>
+                        <p>Ideal para comparar categorías</p>
+                        <h4>Gráfico de Líneas</h4>
+                        <p>Perfecto para mostrar tendencias en el tiempo</p>
+                    </div>
+                    <div class="column">
+                        <h4>Gráfico Circular</h4>
+                        <p>Muestra proporciones de un todo</p>
+                        <h4>Gráfico de Dispersión</h4>
+                        <p>Muestra relación entre dos variables</p>
+                    </div>
+                </div>
+                
+                <div class="exercise">
+                    <h4>Práctica: Crear un Gráfico de Barras</h4>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            Prepara estos datos:
+                            <div class="excel-grid">
+                                <div class="excel-row">
+                                    <div class="excel-cell excel-header">A</div>
+                                    <div class="excel-cell excel-header">B</div>
+                                </div>
+                                <div class="excel-row">
+                                    <div class="excel-cell">1</div>
+                                    <div class="excel-cell">Mes</div>
+                                    <div class="excel-cell">Ventas</div>
+                                </div>
+                                <div class="excel-row">
+                                    <div class="excel-cell">2</div>
+                                    <div class="excel-cell">Enero</div>
+                                    <div class="excel-cell">1500</div>
+                                </div>
+                                <div class="excel-row">
+                                    <div class="excel-cell">3</div>
+                                    <div class="excel-cell">Febrero</div>
+                                    <div class="excel-cell">1800</div>
+                                </div>
+                                <div class="excel-row">
+                                    <div class="excel-cell">4</div>
+                                    <div class="excel-cell">Marzo</div>
+                                    <div class="excel-cell">2200</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            Selecciona el rango A1:B4
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            Ve a <strong>Insertar</strong> > <strong>Gráficos</strong> > <strong>Barras</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            Elige "Barras agrupadas"
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            Personaliza el gráfico con títulos y colores
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip">
+                    <p><strong>Consejo:</strong> Siempre incluye títulos descriptivos en tus gráficos y etiquetas claras para que cualquiera pueda entender lo que representa.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-sort"></i> Ordenar y Filtrar Datos</h2>
+                <p>Estas funciones te ayudan a organizar y analizar grandes conjuntos de datos.</p>
+                
+                <h3><i class="fas fa-sort-alpha-down"></i> Ordenar Datos</h3>
+                
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        Selecciona el rango de datos que quieres ordenar (incluyendo los encabezados)
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        Ve a <strong>Datos</strong> > <strong>Ordenar</strong>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        Elige la columna por la que quieres ordenar
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        Selecciona el orden (A-Z, Z-A, Mayor a menor, etc.)
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-filter"></i> Filtrar Datos</h3>
+                
+                <div class="practice">
+                    <h4>Ejercicio: Ordenar y Filtrar una Lista</h4>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            Crea esta tabla de estudiantes:
+                            <div class="excel-grid">
+                                <div class="excel-row">
+                                    <div class="excel-cell excel-header">A</div>
+                                    <div class="excel-cell excel-header">B</div>
+                                    <div class="excel-cell excel-header">C</div>
+                                </div>
+                                <div class="excel-row">
+                                    <div class="excel-cell">1</div>
+                                    <div class="excel-cell">Nombre</div>
+                                    <div class="excel-cell">Curso</div>
+                                    <div class="excel-cell">Nota</div>
+                                </div>
+                                <div class="excel-row">
+                                    <div class="excel-cell">2</div>
+                                    <div class="excel-cell">Ana</div>
+                                    <div class="excel-cell">Matemáticas</div>
+                                    <div class="excel-cell">85</div>
+                                </div>
+                                <div class="excel-row">
+                                    <div class="excel-cell">3</div>
+                                    <div class="excel-cell">Carlos</div>
+                                    <div class="excel-cell">Historia</div>
+                                    <div class="excel-cell">92</div>
+                                </div>
+                                <div class="excel-row">
+                                    <div class="excel-cell">4</div>
+                                    <div class="excel-cell">María</div>
+                                    <div class="excel-cell">Matemáticas</div>
+                                    <div class="excel-cell">78</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            Ordena por nota de mayor a menor: Selecciona A1:C4 > Datos > Ordenar > Columna "Nota" > Mayor a menor
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            Aplica un filtro: Selecciona A1:C4 > Datos > Filtro
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            Filtra para mostrar solo estudiantes de Matemáticas: Haz clic en la flecha de "Curso" > Selecciona solo "Matemáticas"
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-project-diagram"></i> Proyecto Final Integrador</h2>
+                
+                <div class="exercise">
+                    <h3>Crear un Presupuesto Mensual Personal</h3>
+                    <p>Combina todo lo aprendido para crear un presupuesto completo:</p>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <strong>Estructura básica:</strong> Crea las siguientes columnas: Categoría, Presupuesto, Gasto Real, Diferencia
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <strong>Ingresa datos:</strong> Agrega categorías como: Alimentación, Transporte, Entretenimiento, Ahorros
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <strong>Fórmulas:</strong> 
+                            <ul>
+                                <li>En la columna "Diferencia", usa <code>=Presupuesto - GastoReal</code></li>
+                                <li>Calcula totales para cada columna usando <code>=SUMA()</code></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <strong>Formato:</strong>
+                            <ul>
+                                <li>Aplica formato de moneda a las columnas numéricas</li>
+                                <li>Usa colores diferentes para positivos (verde) y negativos (rojo) en la columna Diferencia</li>
+                                <li>Agrega bordes y sombreado a los encabezados</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <strong>Gráfico:</strong> Crea un gráfico circular que muestre la distribución del presupuesto por categorías
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <strong>Análisis:</strong> Usa funciones para encontrar:
+                            <ul>
+                                <li>La categoría con mayor gasto: <code>=MAX()</code></li>
+                                <li>El promedio de gastos: <code>=PROMEDIO()</code></li>
+                                <li>Total ahorrado: suma de diferencias positivas</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <h4>Ejemplo de cómo debería verse tu tabla:</h4>
+                    <table class="table-example">
+                        <tr>
+                            <th>Categoría</th>
+                            <th>Presupuesto</th>
+                            <th>Gasto Real</th>
+                            <th>Diferencia</th>
+                        </tr>
+                        <tr>
+                            <td>Alimentación</td>
+                            <td>$300.00</td>
+                            <td>$280.00</td>
+                            <td style="color: green;">$20.00</td>
+                        </tr>
+                        <tr>
+                            <td>Transporte</td>
+                            <td>$100.00</td>
+                            <td>$120.00</td>
+                            <td style="color: red;">-$20.00</td>
+                        </tr>
+                        <tr>
+                            <td>Entretenimiento</td>
+                            <td>$150.00</td>
+                            <td>$130.00</td>
+                            <td style="color: green;">$20.00</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Total</strong></td>
+                            <td><strong>$550.00</strong></td>
+                            <td><strong>$530.00</strong></td>
+                            <td><strong style="color: green;">$20.00</strong></td>
+                        </tr>
+                    </table>
+                    
+                    <div class="tip">
+                        <p><strong>Reto adicional:</strong> Agrega una segunda hoja para registrar gastos diarios y usa referencias entre hojas para actualizar automáticamente tu presupuesto principal.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-lightbulb"></i> Consejos para Continuar Aprendiendo</h2>
+                
+                <div class="tip">
+                    <h4>Práctica Regular</h4>
+                    <p>Usa Excel para tareas cotidianas: listas de compras, presupuestos, horarios de estudio. La práctica constante es clave.</p>
+                </div>
+                
+                <div class="tip">
+                    <h4>Explora Plantillas</h4>
+                    <p>Excel viene con muchas plantillas predefinidas. Estúdialas para aprender nuevas técnicas y formatos.</p>
+                </div>
+                
+                <div class="tip">
+                    <h4>Aprende una Función Nueva Cada Semana</h4>
+                    <p>Domina gradualmente funciones como BUSCARV, SI, CONCATENAR para expandir tus habilidades.</p>
+                </div>
+                
+                <div class="tip">
+                    <h4>Usa el Botón de Ayuda (F1)</h4>
+                    <p>Cuando tengas dudas sobre una función, presiona F1 para acceder a la ayuda integrada de Excel.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Manual Básico de Microsoft Excel - Parte 2 | Práctica con Funciones, Formato y Ejercicios</p>
+            <p>¡Felicidades! Has completado el manual básico de Excel. Continúa practicando para convertirte en un experto.</p>
+        </div>
+    </div>
+</body>
+</html>
